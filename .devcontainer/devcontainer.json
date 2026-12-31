@@ -1,0 +1,47 @@
+{
+  "name": "memes-continuity",
+  "image": "mcr.microsoft.com/devcontainers/rust:2.1.7-1-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "moby": false,
+    },
+    "ghcr.io/devcontainers-extra/features/direnv:1": {},
+    "ghcr.io/memes/devcontainers-features/hadolint:1": {},
+    "ghcr.io/memes/devcontainers-features/talisman:1": {},
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
+        "esbenp.prettier-vscode",
+        "DavidAnson.vscode-markdownlint",
+        "usernamehw.errorlens",
+        "ms-azuretools.vscode-containers",
+        "vadimcn.vscode-lldb",
+        "BarbossHack.crates-io",
+        "rust-lang.rust-analyzer",
+      ],
+    },
+    "zed": {
+      "extensions": [
+        "codebook"
+      ]
+    }
+  },
+  "containerUser": "vscode",
+  "updateRemoteUserUID": true,
+  "onCreateCommand": {
+    "install-deps": "sudo sh -c 'apt update && apt install -y --no-install-recommends fzf pipx shellcheck && rm -rf /var/lib/apt/lists/*'",
+    "modify-default-omz-plugins": [
+      "/usr/bin/sed",
+      "-i.onCreateCommand",
+      "-e",
+      "/^plugins=/c\\plugins=(git dotenv)",
+      "/home/vscode/.zshrc",
+    ],
+  },
+  "updateContentCommand": {
+    "pre-commit": "pipx install pre-commit && /home/vscode/.local/bin/pre-commit install --hook-type commit-msg --hook-type pre-commit",
+  },
+}

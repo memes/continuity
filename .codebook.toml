@@ -1,0 +1,8 @@
+dictionaries = ["en_us", "en_gb"]
+words = []
+flag_words = []
+ignore_paths = [
+    ".devcontainer/devcontainer.json",
+    ".gitignore",
+    ".pre-commit-config.yaml"
+]

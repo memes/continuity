@@ -19,6 +19,6 @@ jobs:
       - name: Release Please
         uses: GoogleCloudPlatform/release-please-action@v4.1.3
         with:
-          release-type: go
-          package-name: continuity
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
